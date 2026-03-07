@@ -1,25 +1,29 @@
-# Connect: Biometric Intimacy Interface
+# Connect: The Biometric AI Telephone Bridge
 
-A physical interface exploring human connection through heart rate sensing and adaptive AI.
+An AI-powered vintage telephone that bridges physical presence with digital empathy through biometric feedback and the Poke "Human" persona.
 
-![Internal Layout](https://poke.com/media/8e704cde-c4cf-58ee-990a-70d053898427)
+## 🚀 Quick Start
+1. **Hardware Setup**: Connect the MAX30102 sensor, NeoPixel ring, and Thermal Printer to the Raspberry Pi 5.
+2. **Environment**:
+   ```bash
+   pip install -r requirements.txt
+   ```
+3. **Run**:
+   ```bash
+   python main.py
+   ```
 
-## Overview
-"Connect" reimagines the vintage telephone as a bridge for physical intimacy. By sensing the user's heartbeat, the interface adapts Poke's personality and voice in real-time, creating a shared biological experience.
+## 📂 Project Structure
+- `HARDWARE_DIAGRAM.md`: Detailed architecture and wiring.
+- `STORY_AND_SPECS.md`: Project narrative, technical specs, and CAD guidelines.
+- `main.py`: Core application logic and hardware interface.
+- `frontend/`: p5.js visualization for the iPad interface.
+- `PROJECT_BIBLE.md`: The single source of truth for the "Connect" project.
 
-## Core Tech
-- **Poke Recipe**: Custom "Connect" automation with Voice Mode enabled.
-- **Hardware**: Raspberry Pi 5 (Headless).
-- **Sensors**: MAX30102 Pulse Oximeter & Heart-Rate Sensor.
-- **Visuals**: Real-time p5.js visualization of biometric data.
+## 🛠 Tech Stack
+- **Hardware**: Raspberry Pi 5, MAX30102, WS2812B, Thermal Printer.
+- **AI**: Poke "Human" Persona, ElevenLabs TTS, Whisper STT.
+- **Frontend**: Flask, SocketIO, p5.js.
 
-## Features
-- **Adaptive Persona**: Poke's tone and cadence shift based on your heart rate.
-- **Biometric Triggers**: Automated "Rizzy" call-outs when BPM exceeds baseline by +15.
-- **"Rizzy" Prompts**: Rotating prompts including "nervous?", "tension?", and "heart skipped a beat?".
-- **Zero-Latency**: Direct WebSocket streaming from Pi 5 to Poke for real-time interaction.
-
-## Getting Started
-1. **Calibration**: Lift the handset and place your finger on the dial sensor.
-2. **Connection**: Poke will establish a baseline heart rate over 10 seconds.
-3. **Dialogue**: Speak naturally; Poke will sense your presence and respond to your rhythm.
+## 🎨 Figma & CAD
+Refer to `STORY_AND_SPECS.md` for layout strategies and physical dimensions required for your CAD modeling and printing.

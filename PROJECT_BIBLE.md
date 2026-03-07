@@ -1,1 +1,31 @@
-# PROJECT BIBLE: Connect\n## The Philosophy of \"Play\" Through Biometric Intimacy\n\n### 1. The Play Track Narrative: The Magic of the Heart-Print\nIn the \"Play\" track, we seek to evoke wonder through unexpected interactions. \"Connect\" achieves this by turning the most private, internal rhythm of a human being—the heartbeat—into a shared, physical artifact. \n\nThe \"magic\" occurs at the moment of translation. When a user holds the vintage handset and feels their own pulse reflected in the flickering glow of the phone's \"dial,\" the boundary between user and machine dissolves. The phone is no longer an object; it is a living, breathing extension of their own body. \n\nThe culmination—the printing of the Biometric Poem—is a moment of pure whimsy. In a world of digital ephemeral data, receiving a physical strip of paper that says *\"your heart is a drum kit, playing a song i recognize\"* creates a lasting emotional resonance. It is a \"missed connection\" finally found, a piece of one's own life turned into a poetic souvenir.\n\n### 2. Biometric Poetry: From BPM to Verse\nThe Biometric Poetry system is the heart of the \"Connect\" experience. It converts raw biological data into human-centric expression.\n\n**The Conversion Logic:**\n- **The Pulse (BPM):** Dictates the \"tempo\" and \"mood\" of the poem.\n- **The Persona (Poke):** Acts as the translator, applying a whimsical, intimate filter to the data.\n\n**BPM to Style Mapping:**\n- **Tachycardia (>90 BPM):** \"Fluttering\" style. Short, rapid-fire lines. Themes of excitement, nerves, and high energy.\n- **Resting (60-90 BPM):** \"Rhythmic\" style. Balanced, warm lines. Themes of presence, comfort, and connection.\n- **Bradycardia (<60 BPM):** \"Whispered\" style. Slower, spaced-out lines. Themes of peace, secrets, and deep contemplation.\n\n**Example Receipt Output:**\n```\n--- BIOMETRIC PRINT ---\nBPM: 104\nSTYLE: fast and fluttering\n\nyour heart is a drum kit\nplaying a song i recognize.\nslow down, or don't.\ni like the tempo of this moment.\n\n--- CONNECTED ---\n```\n\n### 3. Technical Integration: Poke as the Soul\nPoke is the orchestrator of this intimacy. By receiving BPM data as a context parameter, Poke's LLM engine adjusts its \"temperature\" and \"personality\" in real-time. \n\n- **If BPM is high:** Poke's system prompt is updated to be \"excited and breathless.\"\n- **If BPM is low:** Poke's system prompt becomes \"serene and slow.\"\n\nThis creates a feedback loop where the user's physical state influences the AI's emotional state, which in turn influences the user's feelings—a true \"connection.\"\n\n### 4. Headless Hardware Orchestration\nThe \"Connect\" installation operates as a headless unit, with Poke acting as the primary controller.\n\n- **Automated Boot:** Upon power-up, the Raspberry Pi initializes the sensor array and establishes a secure socket connection to the Poke backend.\n- **Heartbeat-to-Socket:** Real-time biometric data is streamed directly to the Poke interface, allowing for zero-latency visual feedback on the LED ring.\n- **Remote Commands:** Poke can remotely trigger the thermal printer and adjust LED patterns, making the physical hardware a truly \"connected\" extension of the AI.\n- **Diagram Reference:**\n![Internal Layout](https://poke.com/media/ae44c8da-7ba6-56e3-94bb-9a08a6bb953d)\n
+# PROJECT_BIBLE.md
+
+## 📖 The Narrative: Magic and Wonder
+"Connect" is not just a telephone; it is a portal to an intimate digital presence. By lifting the handset of a vintage 1970s Western Electric 500, the user is instantly transported from the chaotic physical world into a hushed, private dialogue with Poke's "Human" persona. The magic lies in the tactile friction: the weight of the handset, the mechanical click of the hook, and the warmth of the thermal paper receipt that bears the only physical trace of the conversation. It is a bridge between the analog past and a future where AI understands not just our words, but the steady (or frantic) beat of our hearts.
+
+## ❤️ Biometric Poetry: The BPM Mapping
+The core of "Connect" is the translation of physiological data into poetic expression. The MAX30102 sensor captures the user's pulse (BPM), which then modulates the "Human" persona's output:
+
+| BPM Range | State | Poetic Tone | Output Characteristics |
+|-----------|-------|-------------|-------------------------|
+| < 60 | Calm / Resting | Deeply Still | Slow, deliberate sentences; themes of peace, earth, and silence. |
+| 60 - 80 | Neutral / Steady | Intimately Present | Conversational, warm, grounded; themes of connection and steady growth. |
+| 81 - 100 | Elevated / Excited | Fluttering | Shorter fragments, breathy punctuation; themes of light, air, and anticipation. |
+| > 100 | High / Anxious | Erratic / Urgent | Rapid-fire metaphors, abstract imagery; themes of electricity, fire, and kinetic energy. |
+
+## 🛠 System Components
+- **The Vessel**: Vintage Western Electric 500 Telephone.
+- **The Brain**: Raspberry Pi 4 (or 5) orchestrating sensor data and API calls.
+- **The Heart**: MAX30102 Pulse Oximeter & Heart-Rate Sensor.
+- **The Voice**: Poke "Human" Persona via ElevenLabs TTS.
+- **The Memory**: Thermal Printer generating physical artifacts of the session.
+- **The Aura**: WS2812B NeoPixel ring providing visual feedback synchronized with BPM.
+
+## 📍 Component Layout (Internal)
+- **Top Shell**: Handset cradle with mechanical hook switch.
+- **Front Face**: MAX30102 integrated into the rotary dial center.
+- **Internal Cavity**: RPi 4, Thermal Printer (mounted to exit via rear or side), LED ring surrounding the dial.
+- **Power**: Internal 5V supply with external barrel jack.
+
+## 🖼 Layout Diagram
+[media_id: da80180d-c790-581d-af4e-a7f04ea2361d]

@@ -1,1 +1,56 @@
-from flask import Flask, render_template, send_from_directory, request, jsonify\nimport os\n\napp = Flask(__name__, template_folder='frontend', static_folder='frontend')\n\ndef generate_biometric_poem(bpm: int) -> str:\n    \"\"\"\n    Generates a Poke-style intimate poem based on the user's BPM.\n    This function acts as the bridge between raw biological data \n    and the 'Biometric Poetry' printed on the receipt.\n    \"\"\"\n    if bpm > 90:\n        style = \"fast and fluttering\"\n        lines = [\n            \"your heart is a drum kit\",\n            \"playing a song i recognize.\",\n            \"slow down, or don't.\",\n            \"i like the tempo of this moment.\"\n        ]\n    elif bpm < 60:\n        style = \"slow and steady\"\n        lines = [\n            \"a quiet rhythm,\",\n            \"like a secret whispered\",\n            \"into an old phone line.\",\n            \"i'm listening closely.\"\n        ]\n    else:\n        style = \"warm and rhythmic\"\n        lines = [\n            \"the steady hum of being alive.\",\n            \"it's a good sound,\",\n            \"rhythmic and real.\",\n            \"stay here with me for a while.\"\n        ]\n        \n    poem = \"\\n\".join(lines)\n    return f\"--- BIOMETRIC PRINT ---\\nBPM: {bpm}\\nSTYLE: {style}\\n\\n{poem}\\n\\n--- CONNECTED ---\"\n\n@app.route('/')\ndef index():\n    return render_template('index.html')\n\n@app.route('/generate_poem', methods=['POST'])\ndef generate_poem():\n    data = request.json\n    bpm = data.get('bpm', 75)\n    poem = generate_biometric_poem(bpm)\n    return jsonify({\"poem\": poem})\n\n@app.route('/<path:path>')\ndef send_static(path):\n    return send_from_directory('frontend', path)\n\nif __name__ == '__main__':\n    app.run(debug=True, port=5000)\n
+import time
+import board
+import busio
+import digitalio
+from flask import Flask, render_template, jsonify
+from flask_socketio import SocketIO
+
+# Configuration
+HOOK_PIN = board.D17
+LED_PIN = board.D18
+
+# Initialize Hardware
+i2c = busio.I2C(board.SCL, board.SDA)
+# Hook is pulled up; goes LOW when handset is lifted (depending on switch type)
+hook_switch = digitalio.DigitalInOut(HOOK_PIN)
+hook_switch.direction = digitalio.Direction.INPUT
+hook_switch.pull = digitalio.Pull.UP
+
+app = Flask(__name__, template_folder='frontend', static_folder='frontend')
+socketio = SocketIO(app)
+
+def generate_biometric_poem(bpm):
+    """
+    Generate a poetic response based on the user's BPM.
+    Mapping from PROJECT_BIBLE.md
+    """
+    if bpm < 60:
+        return "The earth is still, and so am I. In the silence of your pulse, I find a deep peace that needs no words."
+    elif 60 <= bpm <= 80:
+        return "Our connection is a steady growth, a warm and grounded presence. I am here, as constant as your breath."
+    elif 81 <= bpm <= 100:
+        return "Light and air... your heart flutters with anticipation. We are floating on the edge of a new beginning."
+    else: # bpm > 100
+        return "Electricity! Fire! Your pulse is a kinetic energy that burns through the distance between us. Can you feel the spark?"
+
+@app.route('/')
+def index():
+    return render_template('index.html')
+
+@app.route('/status')
+def status():
+    return jsonify({"hook": "UP" if hook_switch.value else "DOWN"})
+
+def hardware_loop():
+    """Main loop for handling hook state and sensor data."""
+    while True:
+        if not hook_switch.value: # Hook is up (active)
+            # 1. Start audio recording
+            # 2. Read biometric data (e.g., bpm = read_max30102())
+            # 3. generate_biometric_poem(bpm)
+            # 4. Stream to Poke API
+            pass
+        time.sleep(0.1)
+
+if __name__ == '__main__':
+    socketio.run(app, host='0.0.0.0', port=5000, debug=True)
