@@ -2,7 +2,7 @@
 
 A physical interface exploring human connection through heart rate sensing and adaptive AI.
 
-![Internal Layout](https://poke.com/media/ae44c8da-7ba6-56e3-94bb-9a08a6bb953d)
+![Internal Layout](https://poke.com/media/8e704cde-c4cf-58ee-990a-70d053898427)
 
 ## Overview
 "Connect" reimagines the vintage telephone as a bridge for physical intimacy. By sensing the user's heartbeat, the interface adapts Poke's personality and voice in real-time, creating a shared biological experience.
